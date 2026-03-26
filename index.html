@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>두레생협 자동결제 사전등록 이벤트</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Malgun Gothic', '맑은 고딕', sans-serif;
+  background: #f5f5f5;
+  color: #333;
+  -webkit-text-size-adjust: 100%;
+}
+
+.card-wrap {
+  max-width: 480px;
+  margin: 0 auto;
+  background: #fff;
+  min-height: 100vh;
+}
+
+/* 헤더 */
+.header {
+  background: linear-gradient(135deg, #1B5E20, #2E7D32);
+  padding: 48px 24px 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.header::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+}
+.header::after {
+  content: '';
+  position: absolute;
+  bottom: -40px; left: -40px;
+  width: 150px; height: 150px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+}
+.badge {
+  display: inline-block;
+  background: #FFD600;
+  color: #1B5E20;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 6px 20px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+  letter-spacing: -0.3px;
+}
+.header h1 {
+  color: #fff;
+  font-size: 32px;
+  line-height: 1.3;
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin-bottom: 8px;
+}
+.header .sub {
+  color: #A5D6A7;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+/* 사은품 섹션 */
+.gift-section {
+  padding: 32px 24px;
+  text-align: center;
+  background: #E8F5E9;
+}
+.gift-box {
+  background: #fff;
+  border-radius: 16px;
+  padding: 28px 20px;
+  box-shadow: 0 4px 20px rgba(27,94,32,0.1);
+}
+.gift-icon {
+  font-size: 56px;
+  margin-bottom: 12px;
+}
+.gift-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: #1B5E20;
+  margin-bottom: 8px;
+}
+.gift-desc {
+  font-size: 15px;
+  color: #666;
+  line-height: 1.6;
+}
+.gift-desc strong {
+  color: #E65100;
+}
+
+/* 기간 강조 */
+.deadline {
+  margin: 20px 24px 0;
+  background: #FFF8E1;
+  border: 2px solid #FFD600;
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+}
+.deadline .label {
+  font-size: 13px;
+  color: #F57F17;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.deadline .date {
+  font-size: 22px;
+  font-weight: 800;
+  color: #E65100;
+}
+
+/* 혜택 안내 */
+.benefits {
+  padding: 32px 24px;
+}
+.benefits h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1B5E20;
+  margin-bottom: 20px;
+  padding-left: 12px;
+  border-left: 4px solid #4CAF50;
+}
+.benefit-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.benefit-num {
+  flex-shrink: 0;
+  width: 32px; height: 32px;
+  background: #1B5E20;
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+}
+.benefit-text {
+  padding-top: 4px;
+}
+.benefit-text .title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 2px;
+}
+.benefit-text .desc {
+  font-size: 13px;
+  color: #888;
+}
+
+/* 등록 방법 */
+.how-to {
+  padding: 32px 24px;
+  background: #FAFAFA;
+}
+.how-to h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1B5E20;
+  margin-bottom: 24px;
+  text-align: center;
+}
+.step-flow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+.step {
+  background: #fff;
+  border: 2px solid #E0E0E0;
+  border-radius: 12px;
+  padding: 16px 24px;
+  width: 100%;
+  text-align: center;
+  position: relative;
+}
+.step.active {
+  border-color: #4CAF50;
+  background: #E8F5E9;
+}
+.step .num {
+  font-size: 12px;
+  color: #999;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.step .text {
+  font-size: 16px;
+  font-weight: 700;
+  color: #333;
+}
+.step.active .text {
+  color: #1B5E20;
+}
+.arrow {
+  color: #4CAF50;
+  font-size: 24px;
+  padding: 6px 0;
+}
+
+/* 현황 섹션 */
+.status-section {
+  padding: 32px 24px;
+}
+.status-section h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1B5E20;
+  margin-bottom: 20px;
+  padding-left: 12px;
+  border-left: 4px solid #FFD600;
+}
+.status-summary {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.status-card {
+  flex: 1;
+  background: #F5F5F5;
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+}
+.status-card .num {
+  font-size: 28px;
+  font-weight: 800;
+  color: #1B5E20;
+}
+.status-card .label {
+  font-size: 13px;
+  color: #888;
+  margin-top: 4px;
+}
+.status-card.highlight {
+  background: #E8F5E9;
+}
+.status-card.highlight .num {
+  color: #E65100;
+}
+
+.progress-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.progress-item {
+  background: #F9F9F9;
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.progress-head .name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #555;
+}
+.progress-head .rate {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1B5E20;
+}
+.progress-bar {
+  height: 8px;
+  background: #E0E0E0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 1s ease;
+}
+
+/* CTA */
+.cta-section {
+  padding: 24px 24px 40px;
+  text-align: center;
+}
+.cta-msg {
+  font-size: 15px;
+  color: #888;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+.cta-btn {
+  display: block;
+  background: linear-gradient(135deg, #1B5E20, #2E7D32);
+  color: #fff;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 700;
+  padding: 18px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(27,94,32,0.3);
+}
+.cta-btn:active {
+  transform: scale(0.98);
+}
+
+/* 푸터 */
+.footer {
+  background: #1B5E20;
+  padding: 24px;
+  text-align: center;
+  color: #A5D6A7;
+  font-size: 13px;
+  line-height: 1.6;
+}
+</style>
+</head>
+<body>
+
+<div class="card-wrap">
+
+  <!-- 헤더 -->
+  <div class="header">
+    <span class="badge">혜택 기간 연장!</span>
+    <h1>자동결제<br>사전등록 이벤트</h1>
+    <p class="sub">두레생협 온라인 쇼핑몰</p>
+  </div>
+
+  <!-- 사은품 -->
+  <div class="gift-section">
+    <div class="gift-box">
+      <div class="gift-icon">🥚</div>
+      <div class="gift-title">유정란 10구 무료 증정!</div>
+      <div class="gift-desc">
+        사전등록 후 쇼핑몰에서 주문하시면<br>
+        <strong>별도 신청 없이 자동으로 증정</strong>됩니다
+      </div>
+    </div>
+    <div class="deadline">
+      <div class="label">사전등록 마감</div>
+      <div class="date">~ 3/29(일)까지 연장!</div>
+    </div>
+  </div>
+
+  <!-- 혜택 안내 -->
+  <div class="benefits">
+    <h2>이벤트 혜택 안내</h2>
+    <div class="benefit-item">
+      <div class="benefit-num">1</div>
+      <div class="benefit-text">
+        <div class="title">유정란 10구 무료 증정</div>
+        <div class="desc">사전등록 완료 후 첫 주문 시 자동 적용</div>
+      </div>
+    </div>
+    <div class="benefit-item">
+      <div class="benefit-num">2</div>
+      <div class="benefit-text">
+        <div class="title">별도 신청 불필요</div>
+        <div class="desc">주문만 하시면 사은품이 함께 배송됩니다</div>
+      </div>
+    </div>
+    <div class="benefit-item">
+      <div class="benefit-num">3</div>
+      <div class="benefit-text">
+        <div class="title">간편한 자동결제</div>
+        <div class="desc">매번 카드번호 입력 없이 편리하게 결제</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 등록 방법 -->
+  <div class="how-to">
+    <h2>사전등록 방법</h2>
+    <div class="step-flow">
+      <div class="step">
+        <div class="num">STEP 1</div>
+        <div class="text">두레생협 쇼핑몰 접속</div>
+      </div>
+      <div class="arrow">▼</div>
+      <div class="step">
+        <div class="num">STEP 2</div>
+        <div class="text">마이페이지 이동</div>
+      </div>
+      <div class="arrow">▼</div>
+      <div class="step active">
+        <div class="num">STEP 3</div>
+        <div class="text">자동결제 등록 완료!</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 등록 현황 -->
+  <div class="status-section">
+    <h2>사전등록 현황</h2>
+    <div class="status-summary">
+      <div class="status-card">
+        <div class="num">1,898</div>
+        <div class="label">전체 대상자(명)</div>
+      </div>
+      <div class="status-card highlight">
+        <div class="num">221</div>
+        <div class="label">등록 완료(명)</div>
+      </div>
+      <div class="status-card">
+        <div class="num">11.6%</div>
+        <div class="label">등록률</div>
+      </div>
+    </div>
+    <div class="progress-list">
+      <div class="progress-item">
+        <div class="progress-head">
+          <span class="name">1순위 (26년 이용)</span>
+          <span class="rate">126 / 549명 (23%)</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width:23%; background:#2E7D32;"></div>
+        </div>
+      </div>
+      <div class="progress-item">
+        <div class="progress-head">
+          <span class="name">2순위 (25년 이용)</span>
+          <span class="rate">26 / 306명 (8%)</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width:8%; background:#43A047;"></div>
+        </div>
+      </div>
+      <div class="progress-item">
+        <div class="progress-head">
+          <span class="name">3순위 (24년 이용)</span>
+          <span class="rate">34 / 353명 (10%)</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width:10%; background:#66BB6A;"></div>
+        </div>
+      </div>
+      <div class="progress-item">
+        <div class="progress-head">
+          <span class="name">4순위 (23년 이용)</span>
+          <span class="rate">35 / 689명 (5%)</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width:5%; background:#81C784;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <p class="cta-msg">
+      아직 등록하지 않으셨다면<br>
+      지금 바로 사전등록하시고 혜택을 받아보세요!
+    </p>
+    <a href="https://dev.ecoop.or.kr/DureShop/my/my_bill_list.do" class="cta-btn">
+      지금 사전등록 하러가기 →
+    </a>
+  </div>
+
+  <!-- 푸터 -->
+  <div class="footer">
+    두레생협 온라인 쇼핑몰<br>
+    문의: 고객센터
+  </div>
+
+</div>
+
+</body>
+</html>
